@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Cristina 💗</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background: radial-gradient(circle at center,#ff9a9e,#fad0c4);
+    overflow:hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align:center;
+    padding:20px;
+}
+
+/* BOTONES */
+button{
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    margin-top:10px;
+}
+
+button:active{
+    transform:scale(0.95);
+}
+
+#mensaje{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+    color:#b3003c;
+    opacity:0;
+    transition:1s;
+}
+
+/* IMAGEN */
+#imagenFinal{
+    margin-top:25px;
+    width:90%;
+    max-width:320px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    opacity:0;
+    transform:scale(0.8);
+    transition:1s ease;
+}
+
+/* FRASE */
+#fraseFinal{
+    margin-top:15px;
+    font-size:20px;
+    font-weight:bold;
+    color:#8b004f;
+    opacity:0;
+    transform:translateY(20px);
+    transition:1s ease;
+}
+
+/* CORAZONES */
+.corazon{
+    position:absolute;
+    font-size:20px;
+    animation: flotar 5s linear forwards;
+}
+
+@keyframes flotar{
+    0%{ transform: translateY(0) scale(1); opacity:1; }
+    100%{ transform: translateY(-700px) scale(1.6); opacity:0; }
+}
+
+/* PETALOS */
+.petalo{
+    position:absolute;
+    top:-20px;
+    font-size:20px;
+    animation: caer linear forwards;
+}
+
+@keyframes caer{
+    0%{
+        transform: translateY(0) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform: translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<button onclick="mostrarAmor()">Presiona aquí 💗</button>
+
+<div id="mensaje">
+Te quiero Cristina, querida dua &lt;3
+</div>
+
+<button id="segundoBoton" style="display:none;" onclick="mostrarImagen()">
+Presiona aquí otra vez ✨
+</button>
+
+<img id="imagenFinal" src="foto.jpg">
+
+<div id="fraseFinal">
+roba gatos xd
+</div>
+
+<script>
+
+function mostrarAmor(){
+
+    for(let i=0;i<40;i++){
+        let corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.innerHTML="💗";
+
+        corazon.style.left=Math.random()*100+"vw";
+        corazon.style.bottom="0px";
+        corazon.style.fontSize=(15+Math.random()*25)+"px";
+        corazon.style.animationDuration=(3+Math.random()*4)+"s";
+
+        document.body.appendChild(corazon);
+
+        setTimeout(()=>{ corazon.remove(); },7000);
+    }
+
+    document.getElementById("mensaje").style.opacity="1";
+    document.getElementById("segundoBoton").style.display="block";
+}
+
+function mostrarImagen(){
+
+    const img=document.getElementById("imagenFinal");
+    const frase=document.getElementById("fraseFinal");
+
+    img.style.opacity="1";
+    img.style.transform="scale(1)";
+
+    setTimeout(()=>{
+        frase.style.opacity="1";
+        frase.style.transform="translateY(0)";
+    },600);
+
+    // Crear pétalos
+    for(let i=0;i<30;i++){
+        let petalo=document.createElement("div");
+        petalo.classList.add("petalo");
+        petalo.innerHTML="🌸";
+
+        petalo.style.left=Math.random()*100+"vw";
+        petalo.style.animationDuration=(4+Math.random()*4)+"s";
+        petalo.style.fontSize=(15+Math.random()*20)+"px";
+
+        document.body.appendChild(petalo);
+
+        setTimeout(()=>{ petalo.remove(); },8000);
+    }
+}
+
+</script>
+
+</body>
+</html>
+
